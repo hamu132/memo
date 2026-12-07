@@ -1,14 +1,66 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Memo</title>
+  <title>モンメ</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>My Memo</h1>
-  <p>自分用のメモアプリ</p>
+  <main>
+    <section id="auth-section">
+      <h1>モンメ</h1>
+      <h2>ログイン</h2>
+
+      <form id="auth-form">
+        <input type="email" id="email" placeholder="メールアドレス" required>
+        <input type="password" id="password" placeholder="パスワード" required>
+        <button type="submit">ログイン</button>
+        <button type="button" id="signup-button">新規登録</button>
+      </form>
+
+      <p id="auth-message"></p>
+    </section>
+
+    <section id="app-section" hidden>
+      <span id="user-info"></span>
+      <button id="logout-button">ログアウト</button>
+
+      <section>
+        <h2 id="editor-heading">新しいメモ</h2>
+
+        <form id="note-form">
+          <input type="text" id="note-title" placeholder="タイトル" maxlength="200" required>
+          <textarea id="note-body" placeholder="思いついたことを書き留めましょう..." rows="8"></textarea>
+          <button type="submit" id="save-button">保存</button>
+          <button type="button" id="cancel-button" hidden>キャンセル</button>
+        </form>
+
+        <p id="note-message" role="status"></p>
+      </section>
+
+      <section>
+        <h2>メモ一覧</h2>
+        <div id="notes-list"></div>
+      </section>
+
+      <dialog id="note-viewer">
+        <div class="viewer-header">
+          <button type="button" id="close-viewer">← 戻る</button>
+          <button type="button" id="viewer-edit">編集</button>
+          <button type="button" id="viewer-delete">削除</button>
+        </div>
+
+        <article class="viewer-content">
+          <h1 id="viewer-title"></h1>
+          <p id="viewer-date" class="note-date"></p>
+          <div id="viewer-body" class="viewer-body"></div>
+        </article>
+      </dialog>
+    </section>
+  </main>
 
   <script type="module" src="app.js"></script>
 </body>
